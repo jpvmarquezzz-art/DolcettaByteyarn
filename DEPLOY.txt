@@ -1,0 +1,15 @@
+DOLCETTA -> INFINITYFREE  (upload checklist)
+
+1. MySQL Databases (Client Area): create a database. Note the host (sqlXXX.infinityfree.com),
+   the full db name (if0_XXXX_dolcetta) and username (if0_XXXX).
+2. phpMyAdmin > select that database > Import:
+   - Option A (recommended): your own XAMPP export (keeps your real products/sales).
+   - Option B: database.sql in this folder (tables + 2 staff logins, no products).
+3. Edit .env: baseURL, DB host/name/username/password.
+4. FileZilla -> host ftpupload.net, your if0_ username, port 21.
+   Delete the default files in htdocs, then upload EVERYTHING in this folder into htdocs
+   (turn on "show hidden files" so .env and .htaccess upload). You can leave out
+   DEPLOY.txt and database.sql (they are blocked from the web anyway).
+5. Visit your site. Login: admin / Dolcetta2026!  (change it).
+6. Optional: Client Area > Free SSL, then set baseURL to https:// and forceGlobalSecureRequests = true.
+Errors: check writable/logs/ over FTP. Needs PHP intl + mbstring (verify with a temp phpinfo() file, then delete it).
